@@ -23,9 +23,18 @@ const spinner = document.getElementById("repo-spinner");
 
 
 searchBtn.addEventListener("click", searchUser);
+let debounceTimer;
+
+searchInput.addEventListener("input", () => {
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(searchUser, 500);
+});
+
+// keep enter key support
 searchInput.addEventListener("keypress", (e) => {
   if (e.key === "Enter") searchUser();
 });
+
 
 async function searchUser() {
   const username = searchInput.value.trim();
